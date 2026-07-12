@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="零售行业全渠道智能补货数据服务研究：估值原型。" />
+  <title>估值原型｜零售行业数据资产估值与收益分配研究</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="report-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="page-header">
+    <div class="wrap page-header-inner">
+      <a class="home-link" href="index.html">返回封面</a>
+      <div>
+        <h1>零售行业数据资产估值与收益分配研究</h1>
+        <p class="subtitle">以全渠道智能补货数据服务为核心场景</p>
+      </div>
+    </div>
+  </header>
+  <nav class="site-nav" aria-label="页面目录">
+    <div class="wrap nav-inner">
+      <a href="scope.html">研究范围</a>
+      <a href="assets.html">数据资产</a>
+      <a href="evidence.html">公开证据</a>
+      <a href="cases.html">案例研究</a>
+      <a href="valuation.html" aria-current="page">估值原型</a>
+      <a href="sharing.html">收益分配</a>
+      <a href="sources.html">参考来源</a>
+    </div>
+  </nav>
+  <main id="main" class="wrap page-main">
+    <section id="valuation" class="section">
+      <header class="section-header">
+        <p class="section-kicker">05</p>
+        <h2>场景化估值原型</h2>
+      </header>
+      <p>
+        收益法的测算对象是智能补货服务带来的场景增量收益，而不是原始数据本身。模型将业务收益分为新增毛利、库存成本节约、损耗/滞销减少和补货协同效率提升四部分；扣除服务、合规和基础设施成本后得到可分配净收益。
+      </p>
+      <div class="formula-block" aria-label="估值公式">
+        <div><span>场景总收益</span><code>B = ΔGP + ΔIC + ΔWL + ΔLE</code></div>
+        <div><span>可分配净收益</span><code>NB = B − C<sub>service</sub> − C<sub>compliance</sub> − C<sub>infra</sub></code></div>
+      </div>
+      <div class="model-grid">
+        <form id="calcForm" class="calculator" novalidate>
+          <h3>情景计算器</h3>
+          <p class="small">默认数值只用于演示计算结构，不构成真实报价或行业标准。</p>
+          <div class="form-grid">
+            <label>月销售额（元）<input id="sales" type="number" min="0" step="10000" value="30000000" /></label>
+            <label>缺货改善（百分点）<input id="stockout" type="number" min="0" max="100" step="0.1" value="3" /></label>
+            <label>平均毛利率（%）<input id="margin" type="number" min="0" max="100" step="0.1" value="22" /></label>
+            <label>平均库存下降（元）<input id="inventory" type="number" min="0" step="10000" value="3000000" /></label>
+            <label>年化资金/仓储成本率（%）<input id="carry" type="number" min="0" max="100" step="0.1" value="10" /></label>
+            <label>损耗/滞销减少（元）<input id="waste" type="number" min="0" step="1000" value="70000" /></label>
+            <label>人工与协同节约（元）<input id="labor" type="number" min="0" step="1000" value="35000" /></label>
+            <label>服务成本（元）<input id="service" type="number" min="0" step="1000" value="80000" /></label>
+            <label>合规成本（元）<input id="compliance" type="number" min="0" step="1000" value="15000" /></label>
+            <label>基础设施成本（元）<input id="infra" type="number" min="0" step="1000" value="15000" /></label>
+          </div>
+          <div class="button-row">
+            <button type="submit">计算</button>
+            <button type="button" id="resetButton" class="button-secondary">恢复示例</button>
+          </div>
+        </form>
+        <aside class="calc-result" aria-live="polite">
+          <h3>计算结果</h3>
+          <dl>
+            <div><dt>恢复销售额</dt><dd id="recoveredSales">—</dd></div>
+            <div><dt>新增毛利 ΔGP</dt><dd id="grossProfit">—</dd></div>
+            <div><dt>库存成本节约 ΔIC</dt><dd id="inventorySaving">—</dd></div>
+            <div><dt>场景总收益 B</dt><dd id="benefit">—</dd></div>
+            <div class="total"><dt>可分配净收益 NB</dt><dd id="netBenefit">—</dd></div>
+          </dl>
+          <p class="small result-note">负数表示当前假设下，服务的月度场景收益不足以覆盖服务、合规和基础设施成本。</p>
+        </aside>
+      </div>
+      <details class="method-note">
+        <summary>变量说明与证据边界</summary>
+        <ul>
+          <li><strong>ΔGP：</strong>缺货改善后恢复的销售额 × 平均毛利率。</li>
+          <li><strong>ΔIC：</strong>平均库存下降 × 年化资金/仓储成本率 ÷ 12。</li>
+          <li><strong>ΔWL、ΔLE：</strong>分别指损耗/滞销减少和人工/协同效率提升带来的节约。</li>
+          <li>全球蛙的库存周转、库存成本、销售和协同效果可用于确定敏感性分析方向，但不能直接作为所有企业的因果系数。</li>
+          <li>库存持有成本率没有获得可直接套用的高等级统一行业参数；默认值仅是示例假设。</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+<footer class="site-footer">
+    <div class="wrap">
+      <p>零售行业全渠道智能补货数据服务研究 · 资料检索截止 2026 年 7 月 6 日</p>
+      <p>本网站为研究展示，不构成市场报价、投资建议或合同分配建议。</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

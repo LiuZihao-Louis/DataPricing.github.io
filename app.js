@@ -33,12 +33,16 @@
   });
 
   function value(id) {
-    const n = Number(document.getElementById(id).value);
+    const input = document.getElementById(id);
+    const n = Number(input ? input.value : defaults[id]);
     return Number.isFinite(n) && n >= 0 ? n : 0;
   }
 
   function show(id, number) {
-    document.getElementById(id).textContent = money.format(number);
+    const output = document.getElementById(id);
+    if (output) {
+      output.textContent = money.format(number);
+    }
   }
 
   function calculate() {
@@ -70,17 +74,24 @@
     show('infraShare', netBenefit * shares.infra);
   }
 
-  form.addEventListener('submit', function (event) {
-    event.preventDefault();
-    calculate();
-  });
-
-  resetButton.addEventListener('click', function () {
-    ids.forEach(function (id) {
-      document.getElementById(id).value = defaults[id];
+  if (form) {
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      calculate();
     });
-    calculate();
-  });
+  }
+
+  if (resetButton) {
+    resetButton.addEventListener('click', function () {
+      ids.forEach(function (id) {
+        const input = document.getElementById(id);
+        if (input) {
+          input.value = defaults[id];
+        }
+      });
+      calculate();
+    });
+  }
 
   if (menuButton && siteNav) {
     menuButton.addEventListener('click', function () {

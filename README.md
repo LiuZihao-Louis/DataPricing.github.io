@@ -8,15 +8,24 @@
 
 ```text
 .
-├── index.html                # 网站主页
+├── index.html                # 网站封面与总菜单
+├── scope.html                # 研究范围
+├── assets.html               # 数据资产
+├── evidence.html             # 公开证据
+├── cases.html                # 案例研究
+├── valuation.html            # 估值原型与计算器
+├── sharing.html              # 收益分配与研究局限
+├── sources.html              # 参考来源
 ├── styles.css                # 样式
-├── app.js                    # 移动端菜单与估值计算器
+├── app.js                    # 估值计算器
+├── assets/
+│   └── smart-replenishment-cover.png  # 网站封面图片
 └── .nojekyll                 # GitHub Pages 配置
 ```
 
 ## 本地预览
 
-直接双击 `index.html` 即可查看。估值计算器不依赖外部库或网络环境。
+直接双击 `index.html` 即可从封面菜单进入各个独立页面。估值计算器不依赖外部库或网络环境。
 
 
 ## 使用边界
